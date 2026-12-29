@@ -30,6 +30,8 @@ requirements:
     - leptonica
   run:
     - leptonica
+    # for jbig2topdf.py
+    - python
   run_exports:
     # the soname has the full version (libjbig2enc.so.0.0.33), so every release
     # breaks linked packages; on Windows the library is static
