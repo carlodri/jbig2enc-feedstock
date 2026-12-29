@@ -17,7 +17,11 @@ source:
     - 0003-add-leptonica-lib-name-option.patch
 
 build:
-  number: 0
+  number: 1
+  python:
+    # cross builds would compile it with the python of the build environment
+    skip_pyc_compilation:
+      - bin/jbig2topdf.py
 
 requirements:
   build:
@@ -30,10 +34,18 @@ requirements:
     - leptonica
   run:
     - leptonica
+    # for jbig2topdf.py
+    - python
+  run_exports:
+    # the soname has the full version (libjbig2enc.so.0.0.33), so every release
+    # breaks linked packages; on Windows the library is static
+    - if: unix
+      then: ${{ pin_subpackage(name, upper_bound='x.x.x') }}
 
 tests:
   - script:
       - jbig2 --version
+  - script: run_test.py
   - package_contents:
       include:
         - jbig2enc.h
