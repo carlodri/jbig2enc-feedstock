@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: jbig2enc
-  version: "0.32"
+  version: "0.33"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/agl/jbig2enc/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 5b3b1c48617e5b1608f916a78038ea867a2c9eb20c2ff34a78a48a243f655c2a
+  sha256: 89a2b5589a13ac3360a9d2c8dd4062597d36de811930cfce6fba2344ebfc12db
   patches:
     - 0001-dont-require-giflib-pkgconfig.patch
     - 0002-install-jbig2enc-header.patch
@@ -25,7 +25,7 @@ requirements:
     - ${{ stdlib("c") }}
     - meson
     - ninja
-    - pkg-config
+    - pkgconf
   host:
     - leptonica
   run:
