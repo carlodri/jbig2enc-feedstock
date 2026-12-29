@@ -18,6 +18,10 @@ source:
 
 build:
   number: 1
+  python:
+    # cross builds would compile it with the python of the build environment
+    skip_pyc_compilation:
+      - bin/jbig2topdf.py
 
 requirements:
   build:
