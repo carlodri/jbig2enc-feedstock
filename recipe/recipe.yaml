@@ -41,6 +41,7 @@ requirements:
 tests:
   - script:
       - jbig2 --version
+  - script: run_test.py
   - package_contents:
       include:
         - jbig2enc.h
